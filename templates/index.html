@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+    <a href="/">
+        Home
+    </a>
+
+    
+
+    {% if user.is_authenticated %}
+
+        <span style="color: white;">
+            Hello, {{ user.username }}
+        </span>
+
+        <a href="/accounts/logout/">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="/accounts/login/">
+            Login
+        </a>
+
+        <a href="/accounts/register/">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h1>Find Your Dream Job</h1>
+
+        <p>
+            Search for jobs and connect with top companies.
+        </p>
+
+        <button onclick="showMessage()">
+            Explore Jobs
+        </button>
+
+    </section>
+
+
+    <section class="features">
+
+        <div class="feature">
+            <h2>Find Jobs</h2>
+            <p>Search for jobs based on your skills and location.</p>
+        </div>
+
+        <div class="feature">
+            <h2>Apply Online</h2>
+            <p>Apply for jobs directly through JobConnect.</p>
+        </div>
+
+        <div class="feature">
+            <h2>Build Your Career</h2>
+            <p>Connect with companies and grow your career.</p>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 JobConnect. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

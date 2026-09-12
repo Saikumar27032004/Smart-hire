@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Applicants - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="/accounts/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Applicants -->
+
+    <div class="jobs-container">
+
+        <h1>
+            Job Applicants
+        </h1>
+
+
+        {% for application in applications %}
+
+            <div class="job-card">
+
+                <h2>
+                    {{ application.applicant.username }}
+                </h2>
+
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ application.applicant.email }}
+                </p>
+
+
+                <p>
+                    <strong>Phone:</strong>
+
+                    {{ application.applicant.profile.phone }}
+                </p>
+
+
+                <p>
+                    <strong>Skills:</strong>
+
+                    {{ application.applicant.profile.skills }}
+                </p>
+
+
+                <p>
+                    <strong>Applied For:</strong>
+
+                    {{ application.job.title }}
+                </p>
+
+
+                <p>
+                    <strong>Company:</strong>
+
+                    {{ application.job.company }}
+                </p>
+
+
+                <p>
+                    <strong>Applied On:</strong>
+
+                    {{ application.applied_at|date:"d M Y" }}
+                </p>
+
+
+                <p>
+                    <strong>Status:</strong>
+
+                    {{ application.get_status_display }}
+                </p>
+
+
+                {% if application.applicant.profile.resume %}
+
+                    <p>
+
+                        <strong>Resume:</strong>
+
+                        <a href="{{ application.applicant.profile.resume.url }}"
+                           target="_blank">
+
+                            View Resume
+
+                        </a>
+
+                    </p>
+
+                {% endif %}
+
+
+                {% if application.cover_letter %}
+
+                    <p>
+
+                        <strong>Cover Letter:</strong>
+
+                    </p>
+
+                    <p>
+                        {{ application.cover_letter }}
+                    </p>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'update_status' application.id %}"
+                    class="apply-button"
+                >
+                    Update Status
+                </a>
+
+            </div>
+
+
+        {% empty %}
+
+            <p>
+                No applications received yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+</body>
+
+</html>

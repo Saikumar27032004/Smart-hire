@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications - JobConnect</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="/jobs/">
+                Find Jobs
+            </a>
+
+            <a href="/accounts/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Applications -->
+
+    <div class="jobs-container">
+
+        <h1>
+            My Applications
+        </h1>
+
+
+        {% for application in applications %}
+
+            <div class="job-card">
+
+                <h2>
+                    {{ application.job.title }}
+                </h2>
+
+                <h3>
+                    {{ application.job.company }}
+                </h3>
+
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ application.job.location }}
+                </p>
+
+
+                <p>
+                    <strong>Applied On:</strong>
+                    {{ application.applied_at|date:"d M Y" }}
+                </p>
+
+
+                <p>
+                    <strong>Status:</strong>
+
+                    <span class="application-status">
+                        {{ application.get_status_display }}
+                    </span>
+
+                </p>
+
+
+                {% if application.cover_letter %}
+
+                    <p>
+                        <strong>Cover Letter:</strong>
+                    </p>
+
+                    <p>
+                        {{ application.cover_letter }}
+                    </p>
+
+                {% endif %}
+
+
+                {% if application.resume %}
+
+                    <p>
+
+                        <strong>Resume:</strong>
+
+                        <a href="{{ application.resume.url }}"
+                           target="_blank">
+
+                            View Resume
+
+                        </a>
+
+                    </p>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'job_detail' application.job.id %}"
+                    class="apply-button"
+                >
+                    View Job
+                </a>
+
+
+            </div>
+
+
+        {% empty %}
+
+            <div class="no-jobs">
+
+                <p>
+                    You have not applied for any jobs yet.
+                </p>
+
+                <a href="/jobs/"
+                   class="apply-button">
+
+                    Find Jobs
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+</body>
+
+</html>

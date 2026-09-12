@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'create_job' %}">
+                Post Job
+            </a>
+
+            <a href="{% url 'my_jobs' %}">
+                My Jobs
+            </a>
+
+            <a href="{% url 'recruiter_applications' %}">
+                Applicants
+            </a>
+
+            <a href="/accounts/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Recruiter Dashboard -->
+
+    <div class="dashboard">
+
+        <h1>
+            Welcome, {{ user.username }}!
+        </h1>
+
+        <p>
+            Recruiter Dashboard
+        </p>
+
+
+        <!-- Dashboard Cards -->
+
+        <div class="dashboard-cards">
+
+
+            <!-- Post Job -->
+
+            <div class="dashboard-card">
+
+                <h2>
+                    Post a Job
+                </h2>
+
+                <p>
+                    Create a new job posting.
+                </p>
+
+                <a href="{% url 'create_job' %}">
+                    Post Job
+                </a>
+
+            </div>
+
+
+            <!-- My Posted Jobs -->
+
+            <div class="dashboard-card">
+
+                <h2>
+                    My Posted Jobs
+                </h2>
+
+                <p>
+                    View the jobs you have posted and their applications.
+                </p>
+
+                <a href="{% url 'my_jobs' %}">
+                    View My Jobs
+                </a>
+
+            </div>
+
+
+            <!-- Applicants -->
+
+            <div class="dashboard-card">
+
+                <h2>
+                    Applicants
+                </h2>
+
+                <p>
+                    View candidates who applied for your jobs.
+                </p>
+
+                <a href="{% url 'recruiter_applications' %}">
+                    View Applicants
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

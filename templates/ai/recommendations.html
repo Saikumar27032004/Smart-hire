@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Job Recommendations - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        SmartHire
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'job_list' %}">
+            Find Jobs
+        </a>
+
+        <a href="{% url 'profile' %}">
+            My Profile
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= AI PAGE ================= -->
+
+<div class="jobs-container">
+
+
+    <h1>
+        AI Job Recommendations
+    </h1>
+
+
+    <p>
+        Jobs are ranked based on how closely they match your resume.
+    </p>
+
+
+
+    <!-- ================= ERROR MESSAGE ================= -->
+
+    {% if error %}
+
+        <div class="message">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- ================= RECOMMENDATIONS ================= -->
+
+    {% if recommendations %}
+
+
+        {% for item in recommendations %}
+
+
+            <div class="job-card ai-job-card">
+
+
+                <!-- ================= JOB INFORMATION ================= -->
+
+                <h2>
+                    {{ item.job.title }}
+                </h2>
+
+
+                <h3>
+                    {{ item.job.company }}
+                </h3>
+
+
+                <p>
+
+                    <strong>
+                        Location:
+                    </strong>
+
+                    {{ item.job.location }}
+
+                </p>
+
+
+
+                <!-- ================= AI MATCH SCORE ================= -->
+
+                <div class="ai-score">
+
+
+                    <div class="ai-score-header">
+
+                        <strong>
+                            AI Match Score
+                        </strong>
+
+
+                        <span>
+                            {{ item.score }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-bar">
+
+                        <div class="score-progress"
+     style="--score: {{ item.score_width }}%">
+</div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= REQUIRED SKILLS ================= -->
+
+                <div class="skill-section">
+
+
+                    <h3>
+                        Required Skills
+                    </h3>
+
+
+                    <p>
+                        {{ item.job.skills }}
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ================= MATCHED SKILLS ================= -->
+
+                <div class="skill-section">
+
+
+                    <h3>
+                        Matched Skills
+                    </h3>
+
+
+                    {% if item.matched_skills %}
+
+
+                        <div class="skill-list">
+
+
+                            {% for skill in item.matched_skills %}
+
+
+                                <span class="skill-badge matched">
+
+                                    ✓ {{ skill }}
+
+                                </span>
+
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <p>
+                            No matching skills found.
+                        </p>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- ================= MISSING SKILLS ================= -->
+
+                <div class="skill-section">
+
+
+                    <h3>
+                        Missing Skills
+                    </h3>
+
+
+                    {% if item.missing_skills %}
+
+
+                        <div class="skill-list">
+
+
+                            {% for skill in item.missing_skills %}
+
+
+                                <span class="skill-badge missing">
+
+                                    {{ skill }}
+
+                                </span>
+
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <p>
+                            🎉 You have all the required skills!
+                        </p>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- ================= LEARNING RECOMMENDATIONS ================= -->
+
+                <div class="skill-section">
+
+
+                    <h3>
+                        Recommended Skills to Learn
+                    </h3>
+
+
+                    {% if item.learning_recommendations %}
+
+
+                        <ul class="learning-list">
+
+
+                            {% for recommendation in item.learning_recommendations %}
+
+
+                                <li>
+                                    {{ recommendation }}
+                                </li>
+
+
+                            {% endfor %}
+
+
+                        </ul>
+
+
+                    {% else %}
+
+
+                        <p>
+                            🎉 No additional skills to learn!
+                        </p>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- ================= VIEW JOB ================= -->
+
+                <a
+                    href="{% url 'job_detail' item.job.id %}"
+                    class="apply-button"
+                >
+
+                    View Job
+
+                </a>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+
+    {% else %}
+
+
+        <!-- ================= NO RECOMMENDATIONS ================= -->
+
+        {% if not error %}
+
+
+            <div class="no-jobs">
+
+                <p>
+                    No job recommendations available.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% endif %}
+
+
+</div>
+
+
+
+</body>
+
+</html>
+

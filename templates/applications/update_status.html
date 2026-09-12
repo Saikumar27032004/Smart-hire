@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Update Application - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/accounts/recruiter-applications/">
+                Applicants
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="form-container">
+
+        <h1>Update Application</h1>
+
+        <h2>
+            {{ application.job.title }}
+        </h2>
+
+        <p>
+            Applicant:
+            {{ application.applicant.username }}
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+                Application Status
+            </label>
+
+            <select name="status">
+
+                <option value="applied">
+                    Applied
+                </option>
+
+                <option value="shortlisted">
+                    Shortlisted
+                </option>
+
+                <option value="rejected">
+                    Rejected
+                </option>
+
+                <option value="selected">
+                    Selected
+                </option>
+
+            </select>
+
+
+            <button type="submit">
+                Update Status
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

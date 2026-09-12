@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Posted Jobs - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'create_job' %}">
+                Post Job
+            </a>
+
+            <a href="/accounts/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- My Jobs -->
+
+    <div class="jobs-container">
+
+        <h1>
+            My Posted Jobs
+        </h1>
+
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+                <h2>
+                    {{ job.title }}
+                </h2>
+
+                <h3>
+                    {{ job.company }}
+                </h3>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ job.location }}
+                </p>
+
+                <p>
+                    <strong>Skills:</strong>
+                    {{ job.skills }}
+                </p>
+
+                <p>
+                    <strong>Job Type:</strong>
+                    {{ job.get_job_type_display }}
+                </p>
+
+                <p>
+                    <strong>Posted:</strong>
+                    {{ job.created_at|date:"d M Y" }}
+                </p>
+
+                <p>
+                    <strong>Applications:</strong>
+                    {{ job.applications.count }}
+                </p>
+
+                <a
+                    href="{% url 'job_detail' job.id %}"
+                    class="apply-button"
+                >
+                    View Job
+                </a>
+                <a
+               href="{% url 'edit_job' job.id %}"
+                class="apply-button">
+                 Edit Job
+</a>
+
+<a
+    href="{% url 'delete_job' job.id %}"
+    class="apply-button"
+>
+    Delete Job
+</a>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                You have not posted any jobs yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+</body>
+
+</html>

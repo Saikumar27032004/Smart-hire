@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Apply - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/jobs/">
+                Jobs
+            </a>
+
+            <a href="/accounts/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="form-container">
+
+        <h1>Apply for Job</h1>
+
+        <h2>{{ job.title }}</h2>
+
+        <p>
+            {{ job.company }}
+        </p>
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <p>
+
+                <label>
+                    Resume
+                </label>
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                >
+
+            </p>
+
+
+            <p>
+
+                <label>
+                    Cover Letter
+                </label>
+
+                <textarea
+                    name="cover_letter"
+                    rows="6"
+                    style="width:100%;"
+                    placeholder="Write your cover letter..."
+                ></textarea>
+
+            </p>
+
+
+            <button type="submit">
+                Submit Application
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

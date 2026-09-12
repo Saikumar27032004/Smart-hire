@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.pyc
+
+db.sqlite3
+
+.env
+*.env
+
+media/
+staticfiles/
+applications/resumes/
+
+.vscode/
+.idea/
+
+test_resume.pdf

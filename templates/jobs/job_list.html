@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Jobs - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <a href="/jobs/create/">
+                    Post Job
+                </a>
+
+                <a href="/accounts/logout/">
+                    Logout
+                </a>
+
+
+            {% else %}
+
+                <a href="/accounts/login/">
+                    Login
+                </a>
+
+                <a href="/accounts/register/">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Jobs Container -->
+
+    <div class="jobs-container">
+
+        <h1>
+            Available Jobs
+        </h1>
+
+
+        <!-- Search and Filter -->
+
+        <div class="search-container">
+
+            <form method="GET">
+
+
+                <!-- Search -->
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search job, skills or company"
+                    value="{{ query }}"
+                >
+
+
+                <!-- Location -->
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Location"
+                    value="{{ location }}"
+                >
+
+
+                <!-- Job Type -->
+
+                <select name="job_type">
+
+                    <option value="">
+                        All Job Types
+                    </option>
+
+
+                    <option value="full_time"
+                        {% if job_type == 'full_time' %}
+                            selected
+                        {% endif %}>
+                        Full Time
+                    </option>
+
+
+                    <option value="part_time"
+                        {% if job_type == 'part_time' %}
+                            selected
+                        {% endif %}>
+                        Part Time
+                    </option>
+
+
+                    <option value="internship"
+                        {% if job_type == 'internship' %}
+                            selected
+                        {% endif %}>
+                        Internship
+                    </option>
+
+                </select>
+
+
+                <!-- Search Button -->
+
+                <button type="submit">
+                    Search
+                </button>
+
+
+                <!-- Clear Button -->
+
+                <a href="{% url 'job_list' %}">
+                    Clear
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- Job List -->
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+
+                <h2>
+                    {{ job.title }}
+                </h2>
+
+
+                <h3>
+                    {{ job.company }}
+                </h3>
+
+
+                <p>
+                    <strong>
+                        Location:
+                    </strong>
+
+                    {{ job.location }}
+                </p>
+
+
+                <p>
+                    <strong>
+                        Skills:
+                    </strong>
+
+                    {{ job.skills }}
+                </p>
+
+
+                <p>
+                    <strong>
+                        Salary:
+                    </strong>
+
+                    {{ job.salary }}
+                </p>
+
+
+                <p>
+                    <strong>
+                        Job Type:
+                    </strong>
+
+                    {{ job.get_job_type_display }}
+                </p>
+
+
+                <p>
+                    {{ job.description }}
+                </p>
+
+
+                <p>
+                    <strong>
+                        Posted on:
+                    </strong>
+
+                    {{ job.created_at|date:"d M Y" }}
+                </p>
+
+
+                <a
+                    href="{% url 'job_detail' job.id %}"
+                    class="apply-button"
+                >
+                    View Details
+                </a>
+
+
+            </div>
+
+
+        {% empty %}
+
+
+            <!-- No Jobs -->
+
+            <div class="no-jobs">
+
+                <p>
+                    No jobs found.
+                </p>
+
+            </div>
+
+
+        {% endfor %}
+
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+
+
+            <!-- Previous -->
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page=1&q={{ query }}&location={{ location }}&job_type={{ job_type }}">
+                    First
+                </a>
+
+
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&location={{ location }}&job_type={{ job_type }}">
+                    Previous
+                </a>
+
+            {% endif %}
+
+
+            <!-- Current Page -->
+
+            <span>
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+
+            <!-- Next -->
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&location={{ location }}&job_type={{ job_type }}">
+                    Next
+                </a>
+
+
+                <a href="?page={{ page_obj.paginator.num_pages }}&q={{ query }}&location={{ location }}&job_type={{ job_type }}">
+                    Last
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

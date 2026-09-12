@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.title }} - SmartHire</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'job_list' %}">
+                Find Jobs
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="/accounts/logout/">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Job Details -->
+
+    <div class="job-detail-container">
+
+        <h1>
+            {{ job.title }}
+        </h1>
+
+        <h2>
+            {{ job.company }}
+        </h2>
+
+
+        <p>
+            <strong>Location:</strong>
+            {{ job.location }}
+        </p>
+
+
+        <p>
+            <strong>Skills:</strong>
+            {{ job.skills }}
+        </p>
+
+
+        <p>
+            <strong>Salary:</strong>
+            {{ job.salary }}
+        </p>
+
+
+        <p>
+            <strong>Job Type:</strong>
+            {{ job.get_job_type_display }}
+        </p>
+
+
+        <h3>
+            Job Description
+        </h3>
+
+        <p>
+            {{ job.description }}
+        </p>
+
+
+        <!-- Recruiter / Company Information -->
+
+        <div class="company-info">
+
+            <h2>
+                About the Company
+            </h2>
+
+
+            {% if job.recruiter.profile.company_name %}
+
+                <h3>
+                    {{ job.recruiter.profile.company_name }}
+                </h3>
+
+            {% endif %}
+
+
+            {% if job.recruiter.profile.company_description %}
+
+                <p>
+                    {{ job.recruiter.profile.company_description }}
+                </p>
+
+            {% endif %}
+
+
+            {% if job.recruiter.profile.company_website %}
+
+                <p>
+
+                    <strong>
+                        Website:
+                    </strong>
+
+                    <a href="{{ job.recruiter.profile.company_website }}"
+                       target="_blank">
+
+                        Visit Company Website
+
+                    </a>
+
+                </p>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- Apply -->
+
+        {% if user.is_authenticated %}
+
+            <a
+                href="{% url 'apply_job' job.id %}"
+                class="apply-button"
+            >
+                Apply Now
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'login' %}"
+                class="apply-button"
+            >
+                Login to Apply
+            </a>
+
+        {% endif %}
+
+
+    </div>
+
+
+</body>
+
+</html>
