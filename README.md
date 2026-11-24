@@ -1,72 +1,66 @@
-# SmartHire – AI/ML Based Job Matching & Recruitment Portal
+# SmartHire – AI/ML-Based Job Matching & Recruitment Portal
+
+## 🚀 Project Overview
 
 SmartHire is a full-stack **AI/ML-based job matching and recruitment portal** built using **Python and Django**. It connects job seekers with recruiters and provides an AI-powered job matching system that analyzes resumes, compares them with job requirements, identifies skill gaps, and recommends relevant learning areas.
 
-## 🚀 Features
+## ✨ Features
 
 ### 👤 User Authentication
-
-* User registration and login
-* Logout functionality
-* Role-based access
-* Separate **Job Seeker** and **Recruiter** profiles
+- User registration and login
+- Logout functionality
+- Role-based access
+- Separate Job Seeker and Recruiter profiles
 
 ### 💼 Job Management
-
-* Recruiters can create jobs
-* Edit and delete job postings
-* View recruiter-created jobs
-* Job seekers can browse available jobs
-* Search jobs by title, company, and skills
-* Filter jobs by location and job type
-* Pagination for job listings
+- Recruiters can create, edit, and delete job postings
+- View recruiter-created jobs
+- Job seekers can browse available jobs
+- Search jobs by title, company, and skills
+- Filter jobs by location and job type
+- Pagination for job listings
 
 ### 📄 Job Applications
-
-* Apply for jobs
-* Upload resume while applying
-* Add a cover letter
-* Prevent duplicate applications
-* Track application status
+- Apply for jobs
+- Upload resume while applying
+- Add a cover letter
+- Prevent duplicate applications
+- Track application status
 
 ### 📊 Dashboards
 
 **Job Seeker Dashboard**
-
-* Total applications
-* Shortlisted applications
-* Selected applications
-* Profile management
-* AI Career Match
+- Total applications
+- Shortlisted applications
+- Selected applications
+- Profile management
+- AI Career Match
 
 **Recruiter Dashboard**
-
-* Total jobs
-* Total applications
-* Shortlisted candidates
-* Selected candidates
-* Application management
+- Total jobs
+- Total applications
+- Shortlisted candidates
+- Selected candidates
+- Application management
 
 ### 🤖 AI Career Match
 
 The AI module analyzes a user's resume and compares it with available jobs.
 
-It uses:
+**AI Technologies:**
+- Natural Language Processing (NLP)
+- TF-IDF Vectorization
+- Cosine Similarity
+- Skill Extraction
+- Skill Gap Analysis
+- Learning Recommendations
 
-* **NLP (Natural Language Processing)**
-* **TF-IDF Vectorization**
-* **Cosine Similarity**
-* Skill extraction
-* Skill-gap analysis
-* Learning recommendations
-
-The system provides:
-
-* AI Match Score
-* Matched Skills
-* Missing Skills
-* Recommended Skills to Learn
-* Jobs ranked according to resume similarity
+**AI System Provides:**
+- AI Match Score
+- Matched Skills
+- Missing Skills
+- Recommended Skills to Learn
+- Jobs ranked according to resume similarity
 
 ## 🧠 AI/ML Workflow
 
@@ -93,40 +87,34 @@ Learning Recommendations
 ## 🛠️ Technologies Used
 
 ### Frontend
-
-* HTML5
-* CSS3
-* JavaScript
+- HTML5
+- CSS3
+- JavaScript
 
 ### Backend
-
-* Python
-* Django
+- Python
+- Django
 
 ### Database
+- MySQL
 
-* MySQL
-
-### AI / ML
-
-* Pandas
-* NumPy
-* Scikit-learn
-* Machine Learning
-* NLP
-* TF-IDF
-* Cosine Similarity
+### AI / Machine Learning
+- Pandas
+- NumPy
+- Scikit-learn
+- Machine Learning
+- Natural Language Processing (NLP)
+- TF-IDF
+- Cosine Similarity
 
 ### Document Processing
-
-* PyPDF2
-* python-docx
+- PyPDF2
+- python-docx
 
 ### Development Tools
-
-* Git
-* GitHub
-* VS Code
+- Git
+- GitHub
+- Visual Studio Code
 
 ## 📁 Project Structure
 
@@ -176,43 +164,46 @@ SmartHire/
 └── README.md
 ```
 
-## ⚙️ Installation
+## ⚙️ Installation & Setup
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/GDurgaprasad26/SmartHire.git
-```
-
-### 2. Open the project
+### 1. Clone the Repository
 
 ```bash
-cd SmartHire
+git clone https://github.com/selvam004/Smart_Hire.git
 ```
 
-### 3. Create a virtual environment
+### 2. Navigate to Project Directory
+
+```bash
+cd Smart_Hire
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate Virtual Environment
 
-**Windows:**
+**Windows PowerShell:**
 
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install dependencies
+### 5. Install Dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install django pandas numpy scikit-learn nltk spacy PyPDF2 python-docx
 ```
 
-### 6. Configure the database
+Install any additional packages required by the project.
 
-Update the database configuration in:
+### 6. Configure the Database
+
+Open:
 
 ```text
 SmartHire/settings.py
@@ -220,26 +211,28 @@ SmartHire/settings.py
 
 Configure your MySQL database credentials.
 
-### 7. Run migrations
+Make sure the MySQL database exists before running migrations.
+
+### 7. Apply Database Migrations
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 8. Create an admin user
+### 8. Create an Admin Account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 9. Start the development server
+### 9. Run the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Open your browser:
 
 ```text
 http://127.0.0.1:8000/
@@ -250,53 +243,51 @@ http://127.0.0.1:8000/
 ### Job Seeker
 
 A Job Seeker can:
-
-* Create an account
-* Update profile
-* Upload resume
-* Search jobs
-* Apply for jobs
-* Track applications
-* Use AI Career Match
-* View matched and missing skills
+- Create an account
+- Update profile
+- Upload resume
+- Search jobs
+- Apply for jobs
+- Track applications
+- Use AI Career Match
+- View matched and missing skills
 
 ### Recruiter
 
 A Recruiter can:
+- Create an account
+- Create job postings
+- Edit jobs
+- Delete jobs
+- View applications
+- Update application status
+- Shortlist candidates
+- Select candidates
 
-* Create an account
-* Create job postings
-* Edit jobs
-* Delete jobs
-* View applications
-* Update application status
-* Shortlist candidates
-* Select candidates
+## 🤖 AI Technologies Explained
 
-## 🤖 AI Technologies
-
-### TF-IDF
+### 1. TF-IDF Vectorization
 
 TF-IDF converts resume and job-description text into numerical vectors based on the importance of words.
 
-### Cosine Similarity
+### 2. Cosine Similarity
 
-Cosine similarity measures how similar the resume is to the job description.
+Cosine Similarity measures how similar a resume is to a job description.
 
-The result is converted into an **AI Match Score**.
+The result is converted into an AI Match Score.
 
 ```text
 Resume → TF-IDF Vector
 Job    → TF-IDF Vector
              ↓
-     Cosine Similarity
+      Cosine Similarity
              ↓
-       Match Score %
+        Match Score %
 ```
 
-### Skill Gap Analysis
+### 3. Skill Gap Analysis
 
-The system compares:
+The system compares candidate skills with the skills required by a job.
 
 ```text
 Resume Skills
@@ -304,11 +295,11 @@ Resume Skills
 Required Job Skills
       ↓
 Matched Skills + Missing Skills
+      ↓
+Learning Recommendations
 ```
 
-The missing skills are then used to generate learning recommendations.
-
-## 📈 Example
+## 📈 Example AI Match Result
 
 ```text
 Job: Python Django Developer
@@ -338,47 +329,47 @@ Recommended Skills:
 No additional skills to learn!
 ```
 
+*Note: This is an illustrative example of an AI matching result.*
+
 ## 🔮 Future Improvements
 
-* Advanced ML-based recommendation model
-* Resume ranking for recruiters
-* Email notifications
-* Job alerts
-* Advanced candidate filtering
-* Interview scheduling
-* Real-time notifications
-* Deployment with production database
-* Cloud deployment
-* Improved NLP skill extraction
-* Personalized career recommendations
+- Advanced ML-based recommendation model
+- Resume ranking for recruiters
+- Email notifications
+- Job alerts
+- Advanced candidate filtering
+- Interview scheduling
+- Real-time notifications
+- Production database integration
+- Cloud deployment
+- Improved NLP skill extraction
+- Personalized career recommendations
 
 ## 👨‍💻 Author
 
-**Gadiparthi Durga Prasad**
+**Thonnati Damaraselvam**
 
 Aspiring Software Developer
 
-* GitHub: `github.com/GDurgaprasad26`
-* LinkedIn: `linkedin.com/in/gadiparthi-durga-prasad-330411264`
+- GitHub: [selvam004](https://github.com/selvam004)
+- LinkedIn: [Thonnati Damaraselvam](https://www.linkedin.com/in/thonnati-damaraselvam18/)
 
 ## 📌 Project Highlights
 
-```text
-✓ Full-Stack Web Application
-✓ Role-Based Authentication
-✓ CRUD Operations
-✓ MySQL Database
-✓ Job Search & Filtering
-✓ Resume Upload
-✓ Job Application System
-✓ AI/ML Integration
-✓ NLP
-✓ TF-IDF
-✓ Cosine Similarity
-✓ Skill Gap Analysis
-✓ Learning Recommendations
-✓ Git & GitHub
-```
+- Full-Stack Web Application
+- Role-Based Authentication
+- CRUD Operations
+- MySQL Database
+- Job Search & Filtering
+- Resume Upload
+- Job Application System
+- AI/ML Integration
+- Natural Language Processing
+- TF-IDF Vectorization
+- Cosine Similarity
+- Skill Gap Analysis
+- Learning Recommendations
+- Git & GitHub
 
 ## 📄 License
 
