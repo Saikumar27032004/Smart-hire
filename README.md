@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartHire – AI/ML-Based Job Matching & Recruitment Portal
 
 ## 🚀 Project Overview
@@ -374,3 +375,7 @@ Aspiring Software Developer
 ## 📄 License
 
 This project is developed for educational, portfolio, and demonstration purposes.
+=======
+# Smart_Hire
+SmartHire is a Django-based recruitment portal where job seekers apply with resumes and recruiters manage postings and applicants. Its AI Career Match module uses NLP, TF-IDF and cosine similarity to score resumes against jobs and show matched skills, missing skills and learning recommendations.
+>>>>>>> bf00c50911e589bf14119c38769e0f332c4560a4
